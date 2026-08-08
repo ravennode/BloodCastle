@@ -1,0 +1,220 @@
+/* RuiZiChaoPaiLuJiaoSong */
+
+/* =========================
+   載入自訂字體
+========================= */
+
+@font-face {
+    font-family: "StoryFont";
+    src: url("fonts/RuiZiChaoPaiLuJiaoSong.ttf");
+}
+
+@font-face {
+    font-family: "TitleFont";
+    src: url("fonts/title.ttf");
+}
+
+
+/* =========================
+   全域設定
+========================= */
+
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: "StoryFont", serif;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   封面
+========================= */
+
+#cover {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+
+    background-image: url("images/Castle.jpg");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    opacity: 0;
+    animation: coverFadeIn 2.5s ease forwards;
+}
+
+.cover-mask {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle, rgba(0,0,0,0.1), rgba(0,0,0,0.85)),
+        rgba(0,0,0,0.25);
+}
+
+.cover-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.cover-text h1 {
+    font-family: "TitleFont", serif;
+    font-size: 72px;
+    letter-spacing: 14px;
+    font-weight: normal;
+
+    opacity: 0;
+    animation: textFadeIn 2s ease forwards;
+    animation-delay: 1.2s;
+}
+
+.cover-text p {
+    margin-top: 40px;
+    font-size: 20px;
+    letter-spacing: 4px;
+
+    opacity: 0;
+    animation: textFadeIn 2s ease forwards;
+    animation-delay: 2.8s;
+}
+
+#cover.fade-out {
+    animation: coverFadeOut 2s ease forwards;
+}
+
+
+/* =========================
+   背景圖片層
+========================= */
+
+#background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 1.4s ease;
+}
+
+#background.show {
+    opacity: 1;
+}
+
+
+/* =========================
+   黑色遮罩
+========================= */
+
+#dark-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+
+    background: rgba(0, 0, 0, 0.58);
+    pointer-events: none;
+}
+
+
+/* =========================
+   故事區
+========================= */
+
+#story {
+    position: relative;
+    z-index: 2;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+#story.fade-in {
+    visibility: visible;
+    animation: storyFadeIn 1.5s ease forwards;
+}
+
+
+/* =========================
+   每一幕 scene
+========================= */
+
+.scene {
+    width: min(760px, 72%);
+    min-height: 100vh;
+
+    margin: auto;
+    padding-top: 160px;
+    padding-bottom: 260px;
+
+    font-size: 23px;
+    line-height: 2.35;
+    letter-spacing: 1px;
+
+    text-shadow: 0 0 10px rgba(0,0,0,0.9);
+}
+
+.scene p {
+    margin-bottom: 34px;
+}
+
+
+/* =========================
+   動畫
+========================= */
+
+@keyframes coverFadeIn {
+    from {
+        opacity: 0;
+        filter: brightness(0.4);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+@keyframes coverFadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes textFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes storyFadeIn {
+    from {
+        opacity: 0;
+        filter: brightness(0.45);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
